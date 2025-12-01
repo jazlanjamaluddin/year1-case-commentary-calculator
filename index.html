@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>Year 1 Case Commentary Marks Calculator</title>
+    <style>
+      /* Approximate Universiti Malaya colors */
+      :root {
+        --um-blue: #003a6c;
+        --um-gold: #ffcc00;
+        --um-red: #c62828;
+        --bg-light: #f4f6fb;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        padding: 16px;
+        margin: 0;
+        background-color: var(--bg-light);
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        background-color: #ffffff;
+        padding: 0;
+        box-sizing: border-box;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .header {
+        background: var(--um-blue);
+        color: #ffffff;
+        padding: 16px;
+        text-align: center;
+      }
+
+      .header h2 {
+        margin: 0;
+        font-size: 1.4rem;
+      }
+
+      .header .sub {
+        margin-top: 4px;
+        font-size: 0.85rem;
+        opacity: 0.85;
+      }
+
+      .content {
+        padding: 16px;
+      }
+
+      .hint {
+        font-size: 0.9rem;
+        color: #444;
+        margin-bottom: 16px;
+        padding: 8px 10px;
+        border-left: 4px solid var(--um-gold);
+        background-color: #fff9e6;
+      }
+
+      form {
+        margin: 0;
+      }
+
+      .field-row {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        margin-bottom: 12px;
+      }
+
+      .field-main {
+        flex: 0 0 40%;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--um-blue);
+      }
+
+      input[type="number"] {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px;
+        margin-top: 4px;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+        font-size: 0.95rem;
+      }
+
+      input[type="number"]:focus {
+        outline: none;
+        border-color: var(--um-blue);
+        box-shadow: 0 0 0 1px var(--um-blue);
+      }
+
+      .rubric {
+        flex: 1;
+        font-size: 0.8rem;
+        background-color: #f9fafc;
+        padding: 8px;
+        border-radius: 4px;
+        border: 1px solid #e0e4f0;
+        min-height: 52px;
+      }
+
+      .rubric strong {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--um-blue);
+      }
+
+      button {
+        padding: 10px 16px;
+        cursor: pointer;
+        border: none;
+        border-radius: 4px;
+        font-size: 1rem;
+        width: 100%;
+        font-weight: 600;
+      }
+
+      #calcButton {
+        background: linear-gradient(90deg, var(--um-blue), #005b9f);
+        color: #ffffff;
+      }
+
+      #calcButton:hover:not(:disabled) {
+        background: linear-gradient(90deg, #005b9f, var(--um-blue));
+      }
+
+      #calcButton:disabled {
+        opacity: 0.7;
+        cursor: default;
+      }
+
+      #status {
+        margin-top: 8px;
+        font-size: 0.9rem;
+        min-height: 1.2em;
+        color: var(--um-red);
+      }
+
+      #resultBox {
+        margin-top: 16px;
+        padding: 12px;
+        border-radius: 4px;
+        display: none;
+        font-size: 1rem;
+        text-align: center;
+        font-weight: bold;
+        border: 2px solid transparent;
+      }
+
+      #resultBox.pass {
+        background-color: #e8f5e9;
+        color: #2e7d32;
+        border-color: #2e7d32;
+      }
+
+      #resultBox.fail {
+        background-color: #ffebee;
+        color: #c62828;
+        border-color: #c62828;
+      }
+
+      #resultLabel {
+        color: var(--um-blue);
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          border-radius: 0;
+          box-shadow: none;
+        }
+
+        .content {
+          padding: 12px;
+        }
+
+        .field-row {
+          flex-direction: column;
+        }
+
+        .field-main {
+          flex: 1 1 auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+
+      <div class="header">
+        <h2>Year 1 Case Commentary Marks Calculator</h2>
+        <div class="sub">Clinical Summary, Literature Review, Discussion and Conclusion, Style</div>
+      </div>
+
+      <div class="content">
+        <p class="hint">
+          Enter marks from 0 to 10 for each component. The descriptor for that score will appear beside each field. Total weighted marks are shown as a percentage.
+        </p>
+
+        <form id="calcForm">
+
+          <div class="field-row">
+            <div class="field-main">
+              <label for="c5">
+                Clinical Summary (30%)
+              </label>
+              <input type="number" id="c5" step="any" min="0" max="10" required>
+            </div>
+            <div class="rubric" id="rubric-c5"></div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-main">
+              <label for="c6">
+                Literature Review (15%)
+              </label>
+              <input type="number" id="c6" step="any" min="0" max="10" required>
+            </div>
+            <div class="rubric" id="rubric-c6"></div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-main">
+              <label for="c7">
+                Discussion and Conclusion (50%)
+              </label>
+              <input type="number" id="c7" step="any" min="0" max="10" required>
+            </div>
+            <div class="rubric" id="rubric-c7"></div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-main">
+              <label for="c8">
+                Style (5%)
+              </label>
+              <input type="number" id="c8" step="any" min="0" max="10" required>
+            </div>
+            <div class="rubric" id="rubric-c8"></div>
+          </div>
+
+          <button type="submit" id="calcButton">Calculate</button>
+        </form>
+
+        <div id="status"></div>
+
+        <div id="resultBox">
+          <span id="resultLabel">Total Weighted Marks (100%): </span>
+          <span id="result"></span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const form = document.getElementById('calcForm');
+      const statusEl = document.getElementById('status');
+      const resultBox = document.getElementById('resultBox');
+      const resultEl = document.getElementById('result');
+      const calcButton = document.getElementById('calcButton');
+
+      const bands = [
+        { min: 0, max: 2, label: 'Needs Improvement (0-2)' },
+        { min: 3, max: 4, label: 'Fairly Satisfactory (3-4)' },
+        { min: 5, max: 6, label: 'Satisfactory (5-6)' },
+        { min: 7, max: 8, label: 'Good (7-8)' },
+        { min: 9, max: 10, label: 'Excellent (9-10)' }
+      ];
+
+      const rubricTexts = {
+        c5: [
+          'Incomplete or unclear summary. Major clinical details missing. Poor organization.',
+          'Basic summary with significant omissions. Poor organization.',
+          'Adequate summary but lacks depth or coherence. Organization needs improvement.',
+          'Adequate summary with minor omissions or lack of conciseness. Overall well-structured.',
+          'Comprehensive and concise summary of the patient’s history, presenting symptoms, relevant physical findings, and diagnostic tests. Accurate identification of key clinical issues and differential diagnoses. Clear organization and logical flow.'
+        ],
+        c6: [
+          'Minimal or no literature review. No citations.',
+          'Minimal literature review. Few relevant sources cited.',
+          'Basic literature review and relevant sources cited.',
+          'Adequate literature review. Relevant sources cited.',
+          'Thorough review of relevant literature. Integration of recent studies or guidelines.'
+        ],
+        c7: [
+          'Superficial or unclear discussion. No evidence-based reasoning. Patient management issues missing.',
+          'Superficial discussion with several gaps. Minimal evidence-based reasoning. Limited consideration of patient management issues.',
+          'Basic discussion but lacks depth. Some evidence-based reasoning. Basic patient management issues discussed.',
+          'Solid discussion and evidence-based reasoning with minor gaps. Patient management issues adequately discussed with a few minor omissions.',
+          'Thoughtful analysis of clinical implications. Integration of evidence from literature. Critical evaluation of patient management issues. Potential limitations addressed.'
+        ],
+        c8: [
+          'Poor writing quality. Numerous errors.',
+          'Writing quality affects readability. Several errors.',
+          'Basic writing with few errors. Style needs improvement.',
+          'Mostly clear writing. Minor style issues.',
+          'Clear, concise writing. Proper grammar and formatting. Professional tone.'
+        ]
+      };
+
+      function validateScores(values) {
+        for (let i = 0; i < values.length; i++) {
+          const v = values[i];
+          if (v === '' || v === null) {
+            return 'All fields must be filled.';
+          }
+          const num = Number(v);
+          if (isNaN(num)) {
+            return 'All scores must be numbers.';
+          }
+          if (num < 0 || num > 10) {
+            return 'Scores must be between 0 and 10.';
+          }
+        }
+        return null;
+      }
+
+      function getBandIndex(score) {
+        const num = Number(score);
+        if (isNaN(num)) return null;
+        for (let i = 0; i < bands.length; i++) {
+          if (num >= bands[i].min && num <= bands[i].max) {
+            return i;
+          }
+        }
+        return null;
+      }
+
+      function updateRubricForField(fieldId) {
+        const input = document.getElementById(fieldId);
+        const box = document.getElementById('rubric-' + fieldId);
+        if (!input || !box) return;
+
+        const value = input.value;
+        if (value === '' || value === null) {
+          box.textContent = '';
+          return;
+        }
+
+        const num = Number(value);
+        if (isNaN(num) || num < 0 || num > 10) {
+          box.innerHTML = '<strong>Invalid score</strong><span> Enter a value from 0 to 10.</span>';
+          return;
+        }
+
+        const idx = getBandIndex(num);
+        if (idx === null) {
+          box.textContent = '';
+          return;
+        }
+
+        const band = bands[idx];
+        const texts = rubricTexts[fieldId];
+        if (!texts || !texts[idx]) {
+          box.textContent = '';
+          return;
+        }
+
+        box.innerHTML = '<strong>' + band.label + '</strong><span> ' + texts[idx] + '</span>';
+      }
+
+      function clearRubrics() {
+        ['rubric-c5', 'rubric-c6', 'rubric-c7', 'rubric-c8'].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.textContent = '';
+        });
+      }
+
+      function calculateTotalPercentage(values) {
+        const [c5, c6, c7, c8] = values.map(Number);
+        const total =
+          (c5 / 10) * 30 +
+          (c6 / 10) * 15 +
+          (c7 / 10) * 50 +
+          (c8 / 10) * 5;
+        return Math.round(total * 10) / 10;
+      }
+
+      ['c5', 'c6', 'c7', 'c8'].forEach(function (id) {
+        const input = document.getElementById(id);
+        if (input) {
+          input.addEventListener('input', function () {
+            updateRubricForField(id);
+          });
+        }
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const rawValues = [
+          document.getElementById('c5').value,
+          document.getElementById('c6').value,
+          document.getElementById('c7').value,
+          document.getElementById('c8').value
+        ];
+
+        const validationError = validateScores(rawValues);
+        if (validationError) {
+          statusEl.textContent = validationError;
+          resultBox.style.display = 'none';
+          return;
+        }
+
+        statusEl.textContent = '';
+        calcButton.disabled = true;
+        resultBox.style.display = 'none';
+
+        const total = calculateTotalPercentage(rawValues);
+
+        if (!isNaN(total)) {
+          if (total >= 50) {
+            resultBox.classList.remove('fail');
+            resultBox.classList.add('pass');
+          } else {
+            resultBox.classList.remove('pass');
+            resultBox.classList.add('fail');
+          }
+
+          resultEl.textContent = total.toFixed(1) + '%';
+          resultBox.style.display = 'block';
+        } else {
+          resultBox.classList.remove('pass', 'fail');
+          resultBox.style.display = 'none';
+          statusEl.textContent = 'Could not calculate total marks.';
+        }
+
+        calcButton.disabled = false;
+        form.reset();
+        clearRubrics();
+      });
+    </script>
+  </body>
+</html>
